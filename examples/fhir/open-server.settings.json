@@ -1,0 +1,6 @@
+{
+  "base_url": "https://r4.smarthealthit.org",
+  "auth": "none",
+  "history_start": "all",
+  "resource_types": ["Patient", "Encounter", "Condition", "Observation"]
+}

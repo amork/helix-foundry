@@ -1,0 +1,24 @@
+{
+  "base_url": "https://fhir.epic.com/interconnect-fhir-oauth/api/FHIR/R4",
+  "auth": "smart",
+  "client_id": "00000000-0000-0000-0000-000000000000",
+  "key_id": "helix-foundry-2026",
+  "algorithm": "RS384",
+  "scope": "system/*.read",
+  "group_id": "e3iabhmS8rsueyz7vaimuiaSmfGvi.QwjVXJANlPOgR83",
+  "history_start": "2024-12-30",
+  "resource_types": [
+    "AllergyIntolerance",
+    "Condition",
+    "DiagnosticReport",
+    "Encounter",
+    "Immunization",
+    "Location",
+    "MedicationRequest",
+    "Observation",
+    "Organization",
+    "Patient",
+    "Practitioner",
+    "Procedure"
+  ]
+}

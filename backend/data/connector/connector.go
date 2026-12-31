@@ -803,6 +803,9 @@ func NewCatalog(endpoints Endpoints, guard Guard, s3 S3Options, pushed EventsOpt
 		&paypalKind{base: endpoints.PayPal, http: saas},
 		&mollieKind{base: endpoints.Mollie, http: guard.HTTPClient()},
 		&sevdeskKind{base: endpoints.Sevdesk, http: saas},
+		// A FHIR server is the customer's, so every request goes through guard;
+		// a bulk export may take a while to answer its status.
+		&fhirKind{http: &http.Client{Transport: guard.Transport(), Timeout: 5 * time.Minute, CheckRedirect: noRedirects}},
 		// An instance's host is the customer's choice, so its requests go
 		// through guard; DealHub may generate a quote's PDF as it is asked.
 		&dealhubKind{base: endpoints.Dealhub,
